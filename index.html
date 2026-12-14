@@ -1661,7 +1661,7 @@ function loadSector() {
 
 function coreDown() {
   createExplosion(boss.x, boss.y, '#ff0055', 100); audio.playExplosion();
-    if (gameState.sector === {cadet: 0, pilot: 1, overlord: 2}[gameState.difficulty]) return endGame(true); return endGame(true);
+  if (gameState.sector === {cadet: 0, pilot: 1, overlord: 2}[gameState.difficulty]) return endGame(true);
   gameState.paused = gameState.upgrading = true; mouse.down = false;
   const d = document.createElement('div'); d.className = 'overlay-screen';
   d.innerHTML = '<div class="dialog-box"><div class="game-title" style="font-size:24px">CORE DOWN</div><div>Choose an upgrade. Hull will be repaired.</div></div>';
