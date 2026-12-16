@@ -1936,6 +1936,51 @@ endGame = win => { end(win); const s = el('end-title').style; s.webkitBackground
 })();
 
 </script>
+<style>
+.diff-btn[onclick*="cadet"] { color: #39ff88; border-color: #39ff8888; }
+.diff-btn[onclick*="pilot"] { color: #3da5ff; border-color: #3da5ff88; }
+.diff-btn[onclick*="overlord"] { color: #ff3366; border-color: #ff336688; }
+.diff-btn[onclick*="cadet"].active { background: #39ff8833; border-color: #39ff88; color: #fff; box-shadow: 0 0 12px #39ff8866; }
+.diff-btn[onclick*="pilot"].active { background: #3da5ff33; border-color: #3da5ff; color: #fff; box-shadow: 0 0 12px #3da5ff66; }
+.diff-btn[onclick*="overlord"].active { background: #ff336633; border-color: #ff3366; color: #fff; box-shadow: 0 0 12px #ff336666; }
+#menu-screen { background: rgba(3, 5, 12, 0.3); backdrop-filter: none; }
+</style>
+<script>
+(() => {
+  const key = d => 'hypercore-beat-' + d;
+  const mark = () => document.querySelectorAll('.diff-btn').forEach(b => {
+    const d = b.getAttribute('onclick').match(/'(\w+)'/)[1];
+    let won = false;
+    try { won = localStorage.getItem(key(d)) === '1'; } catch (e) {}
+    b.textContent = won ? '★ ' + d.toUpperCase() : d.toUpperCase();
+  });
+  const finish = endGame;
+  endGame = win => {
+    if (win) { try { localStorage.setItem(key(gameState.difficulty), '1'); } catch (e) {} mark(); }
+    finish(win);
+  };
+  mark();
+})();
+</script>
+<script>
+(() => {
+  const fight = render;
+  const field = Array.from({length: 130}, (_, i) => ({x: Math.random(), y: Math.random(), z: 1 + i % 3}));
+  render = () => {
+    if (gameState.running) return fight();
+    const drift = performance.now() * 0.03;
+    ctx.fillStyle = '#031019'; ctx.fillRect(0, 0, VW, VH);
+    ctx.save(); ctx.fillStyle = '#fff';
+    for (const s of field) { ctx.globalAlpha = 0.18 * s.z; ctx.fillRect(s.x * VW, (s.y * VH + drift * s.z) % VH, s.z * 0.8, s.z * 2); }
+    ctx.restore();
+    requestAnimationFrame(() => { update(); render(); });
+  };
+})();
+</script>
+<style>
+#game-container:has(#menu-screen:not(.hidden)) #ui-layer,
+#game-container:has(#end-screen:not(.hidden)) #ui-layer { visibility: hidden; }
+</style>
 </body>
 </html>
 
